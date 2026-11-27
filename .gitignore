@@ -3,6 +3,7 @@
 .env
 sequelize.sqlite
 sequelize.sqlite-journal
+ytk-ban-cases.sqlite
 tyk-bans.json
 maki-ban-matches.json
 username-match-report.json
@@ -11,5 +12,5 @@ historical-usernames.json
 the-remaining-usernames-and-ids.json
 ban-cases.json
 unidentified-users.json
-src/usernames.ts
+src/ban-archiving-scripts/usernames.ts
 maki-username-search.json
