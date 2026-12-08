@@ -2,7 +2,7 @@ import { Sequelize } from "sequelize";
 
 export const sequelize = new Sequelize({
   dialect: "sqlite",
-  storage: "ytk-ban-cases.sqlite",
+  storage: "sequelize.sqlite",
   logging: false,
 });
 
