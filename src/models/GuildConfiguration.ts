@@ -1,18 +1,21 @@
 import { DataTypes, Model } from "sequelize";
 import { sequelize } from "@/config/db.js";
 
+export type GuildIntegration = {
+  guild_id: string;
+  moderation_channel_id: string;
+};
+
 export interface IGuildConfiguration {
   id: number;
   guild_id: string;
-  moderation_channel_id: string | null;
-  integrations: string[];
+  guild_integrations: GuildIntegration[];
 }
 
 class GuildConfiguration extends Model {
   declare id: number;
   declare guild_id: string;
-  declare moderation_channel_id: string | null;
-  declare integrations: string[];
+  declare guild_integrations: GuildIntegration[];
 }
 
 GuildConfiguration.init(
@@ -25,10 +28,6 @@ GuildConfiguration.init(
     guild_id: {
       type: DataTypes.STRING,
       allowNull: false,
-    },
-    moderation_channel_id: {
-      type: DataTypes.STRING,
-      allowNull: true,
     },
     integrations: {
       type: DataTypes.JSON,
