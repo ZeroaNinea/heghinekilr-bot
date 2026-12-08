@@ -3,7 +3,7 @@ import { sequelize } from "@/config/db.js";
 
 class BanEventAttachment extends Model {
   declare id: number;
-  declare case_id: number;
+  declare event_id: number;
   declare message_id: string;
   declare attachment_id: string;
   declare filename: string;

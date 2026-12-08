@@ -1,6 +1,5 @@
 import { DataTypes, Model } from "sequelize";
 import { sequelize } from "@/config/db.js";
-import ModerationCase from "@/models/ModerationCase.js";
 
 export interface IBanEvent {
   id: number;
@@ -34,7 +33,7 @@ BanEvent.init(
       autoIncrement: true,
     },
     moderation_case_id: {
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
     guild_id: {
@@ -72,10 +71,5 @@ BanEvent.init(
     timestamps: false,
   },
 );
-
-BanEvent.belongsTo(ModerationCase, {
-  foreignKey: "moderation_case_id",
-  as: "moderation_case",
-});
 
 export default BanEvent;

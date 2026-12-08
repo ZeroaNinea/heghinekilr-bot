@@ -1,6 +1,5 @@
 import { DataTypes, Model } from "sequelize";
 import { sequelize } from "@/config/db.js";
-import BanEvent from "@/models/BanEvent.js";
 
 export interface IModerationCase {
   id: number;
@@ -36,10 +35,5 @@ ModerationCase.init(
     updatedAt: "updated_at",
   },
 );
-
-ModerationCase.hasMany(BanEvent, {
-  foreignKey: "moderation_case_id",
-  as: "ban_events",
-});
 
 export default ModerationCase;
