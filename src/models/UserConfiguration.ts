@@ -32,7 +32,6 @@ UserConfiguration.init(
     guild_id: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true,
     },
     user_id: {
       type: DataTypes.STRING,
