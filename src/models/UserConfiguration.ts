@@ -4,7 +4,8 @@ import { sequelize } from "@/config/db.js";
 export type UserPermission =
   | "MANAGE_BOT"
   | "MANAGE_INTEGRATIONS"
-  | "MANAGE_MODERATION_CHANNEL"
+  | "MANAGE_HEGHINEKILR_CHANNEL"
+  | "MANAGE_MODERATION_CHANNELS"
   | "VIEW_CONFIGURATION";
 
 export interface IUserConfiguration {
@@ -36,7 +37,6 @@ UserConfiguration.init(
     user_id: {
       type: DataTypes.STRING,
       allowNull: false,
-      unique: true,
     },
     user_permissions: {
       type: DataTypes.JSON,

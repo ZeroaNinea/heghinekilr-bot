@@ -77,6 +77,17 @@ export async function setModerationChannel(
   await guildConfiguration.save();
 }
 
+export async function setUfiqlHeghinekilrChannel(
+  guildId: string,
+  channelId: string,
+) {
+  const guildConfiguration = await getByGuildId(guildId);
+
+  guildConfiguration.heghinekilr_channel_id = channelId;
+
+  await guildConfiguration.save();
+}
+
 export async function addGuildIntegration(
   guildId: string,
   targetGuildId: string,
