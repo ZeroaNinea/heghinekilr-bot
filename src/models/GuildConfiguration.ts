@@ -3,7 +3,7 @@ import { sequelize } from "@/config/db.js";
 
 export type GuildIntegration = {
   target_guild_id: string;
-  moderation_channel_id: string | null;
+  moderation_channel_id?: string | null;
 };
 
 export interface IGuildConfiguration {

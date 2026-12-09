@@ -1,0 +1,5 @@
+export type GuildPermission =
+  | "MANAGE_BOT"
+  | "MANAGE_INTEGRATIONS"
+  | "MANAGE_MODERATION_CHANNEL"
+  | "VIEW_CONFIGURATION";

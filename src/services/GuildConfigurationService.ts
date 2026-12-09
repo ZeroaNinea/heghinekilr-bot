@@ -1,0 +1,85 @@
+import GuildConfiguration, {
+  type IGuildConfiguration,
+  type GuildIntegration,
+} from "@/models/GuildConfiguration.js";
+
+// create(guildId: string)
+// getByGuildId(guildId: string)
+// setModerationChannel(guildId: string, channelId: string)
+// addIntegration(guildId: string, targetGuildId: string, channelId: string)
+// removeIntegration(guildId: string, targetGuildId: string)
+
+export function doesGuildHaveId(guildId: string) {
+  if (!guildId) throw new Error("Bleh... The guild should have an ID! :p");
+}
+
+export function canBrainFindGuild(
+  guildConfiguration: IGuildConfiguration | null,
+): asserts guildConfiguration is IGuildConfiguration {
+  if (!guildConfiguration)
+    throw new Error(
+      "Bleh... The brain can't find that guild, but it tried so hard! T-T",
+    );
+}
+
+export function canBrainFindGuildIntegration(
+  guildIntegration: GuildIntegration | undefined,
+): asserts guildIntegration is GuildIntegration {
+  if (!guildIntegration) {
+    throw new Error(
+      "Bleh... The brain can't find that guild integration, but it tried so hard! T-T",
+    );
+  }
+}
+
+export async function create(guildId: string) {
+  doesGuildHaveId(guildId);
+
+  return await GuildConfiguration.create({
+    guild_id: guildId,
+  });
+}
+
+export async function getByGuildId(guildId: string) {
+  doesGuildHaveId(guildId);
+
+  const guildConfiguration = await GuildConfiguration.findOne({
+    where: { guild_id: guildId },
+  });
+
+  canBrainFindGuild(guildConfiguration);
+
+  return guildConfiguration;
+}
+
+export async function setModerationChannel(
+  guildId: string,
+  targetGuildId: string,
+  channelId: string,
+) {
+  const guildConfiguration = await getByGuildId(guildId);
+
+  const guildIntegration = guildConfiguration.guild_integrations.find(
+    (integration) => integration.target_guild_id === targetGuildId,
+  );
+
+  canBrainFindGuildIntegration(guildIntegration);
+
+  guildIntegration.moderation_channel_id = channelId;
+  await guildConfiguration.save();
+}
+
+export async function addGuildIntegration(
+  guildId: string,
+  targetGuildId: string,
+) {
+  doesGuildHaveId(targetGuildId);
+
+  const guildConfiguration = await getByGuildId(guildId);
+
+  guildConfiguration.guild_integrations.push({
+    target_guild_id: targetGuildId,
+  });
+
+  await guildConfiguration.save();
+}
