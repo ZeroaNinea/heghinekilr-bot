@@ -31,3 +31,16 @@ export async function getUserConfiguration(userId: string, guildId: string) {
 
   return userConfiguration;
 }
+
+export async function checkBotInteractionPermission(
+  userId: string,
+  guildId: string,
+  permission: UserPermission,
+): Promise<void> {
+  const userConfiguration = await getUserConfiguration(userId, guildId);
+  if (!hasPermission(userConfiguration.user_permissions, permission)) {
+    throw new Error(
+      `Wut? No, no, no! \>:(\nYou can't do that!\nYou need the ${permission} to do that, silly!\n:3`,
+    );
+  }
+}

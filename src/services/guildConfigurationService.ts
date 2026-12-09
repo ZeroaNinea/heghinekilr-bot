@@ -2,6 +2,7 @@ import GuildConfiguration, {
   type IGuildConfiguration,
   type GuildIntegration,
 } from "@/models/GuildConfiguration.js";
+import { checkBotInteractionPermission } from "@/services/userConfigurationService.js";
 
 export function doesGuildHaveId(guildId: string): void {
   if (!guildId) throw new Error("Bleh... The guild should have an ID! :p");
@@ -63,7 +64,10 @@ export async function setModerationChannel(
   guildId: string,
   targetGuildId: string,
   channelId: string,
+  userId: string,
 ) {
+  checkBotInteractionPermission(userId, guildId, "MANAGE_MODERATION_CHANNELS");
+
   const guildConfiguration = await getByGuildId(guildId);
   const guildIntegration = getGuildIntegration(
     guildConfiguration,
