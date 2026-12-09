@@ -9,12 +9,14 @@ export type UserPermission =
 
 export interface IUserConfiguration {
   id: number;
+  guild_id: string;
   user_id: string;
   user_permissions: UserPermission[];
 }
 
 class UserConfiguration extends Model {
   declare id: number;
+  declare guild_id: string;
   declare user_id: string;
   declare user_permissions: UserPermission[];
 }
@@ -25,6 +27,11 @@ UserConfiguration.init(
       type: DataTypes.INTEGER,
       primaryKey: true,
       autoIncrement: true,
+    },
+    guild_id: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
     },
     user_id: {
       type: DataTypes.STRING,
