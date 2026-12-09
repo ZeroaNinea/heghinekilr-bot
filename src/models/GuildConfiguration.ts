@@ -2,7 +2,7 @@ import { DataTypes, Model } from "sequelize";
 import { sequelize } from "@/config/db.js";
 
 export type GuildIntegration = {
-  guild_id: string;
+  target_guild_id: string;
   moderation_channel_id: string | null;
 };
 
@@ -28,10 +28,11 @@ GuildConfiguration.init(
     guild_id: {
       type: DataTypes.STRING,
       allowNull: false,
+      unique: true,
     },
     guild_integrations: {
       type: DataTypes.JSON,
-      allowNull: true,
+      allowNull: false,
       defaultValue: [],
     },
   },
