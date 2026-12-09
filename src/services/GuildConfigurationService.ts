@@ -3,12 +3,6 @@ import GuildConfiguration, {
   type GuildIntegration,
 } from "@/models/GuildConfiguration.js";
 
-// create(guildId: string)
-// getByGuildId(guildId: string)
-// setModerationChannel(guildId: string, channelId: string)
-// addIntegration(guildId: string, targetGuildId: string, channelId: string)
-// removeIntegration(guildId: string, targetGuildId: string)
-
 export function doesGuildHaveId(guildId: string) {
   if (!guildId) throw new Error("Bleh... The guild should have an ID! :p");
 }
