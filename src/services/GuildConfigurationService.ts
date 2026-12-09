@@ -52,18 +52,29 @@ export async function getByGuildId(guildId: string) {
   return guildConfiguration;
 }
 
+export async function getByGuildIntegrationId(
+  guildConfiguration: IGuildConfiguration,
+  targetGuildId: string,
+) {
+  const guildIntegration = guildConfiguration.guild_integrations.find(
+    (integration) => integration.target_guild_id === targetGuildId,
+  );
+
+  canBrainFindGuildIntegration(guildIntegration);
+
+  return guildIntegration;
+}
+
 export async function setModerationChannel(
   guildId: string,
   targetGuildId: string,
   channelId: string,
 ) {
   const guildConfiguration = await getByGuildId(guildId);
-
-  const guildIntegration = guildConfiguration.guild_integrations.find(
-    (integration) => integration.target_guild_id === targetGuildId,
+  const guildIntegration = await getByGuildIntegrationId(
+    guildConfiguration,
+    targetGuildId,
   );
-
-  canBrainFindGuildIntegration(guildIntegration);
 
   guildIntegration.moderation_channel_id = channelId;
   await guildConfiguration.save();
@@ -82,4 +93,19 @@ export async function addGuildIntegration(
   });
 
   await guildConfiguration.save();
+}
+
+export async function removeGuildIntegration(
+  guildId: string,
+  targetGuildId: string,
+) {
+  const guildConfiguration = await getByGuildId(guildId);
+
+  guildConfiguration.guild_integrations =
+    guildConfiguration.guild_integrations.filter(
+      (integration) => integration.target_guild_id !== targetGuildId,
+    );
+
+  await guildConfiguration.save();
+  return guildConfiguration;
 }
