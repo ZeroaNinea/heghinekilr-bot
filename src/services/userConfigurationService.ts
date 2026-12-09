@@ -40,7 +40,7 @@ export async function checkBotInteractionPermission(
   const userConfiguration = await getUserConfiguration(userId, guildId);
   if (!hasPermission(userConfiguration.user_permissions, permission)) {
     throw new Error(
-      `Wut? No, no, no! \>:(\nYou can't do that!\nYou need the ${permission} to do that, silly!\n:3`,
+      `Wut? No, no, no! \>:(\nYou can't do that!\nYou need the ${permission} permission to do that, silly!\n:3`,
     );
   }
 }
