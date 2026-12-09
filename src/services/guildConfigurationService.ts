@@ -66,7 +66,11 @@ export async function setModerationChannel(
   channelId: string,
   userId: string,
 ) {
-  checkBotInteractionPermission(userId, guildId, "MANAGE_MODERATION_CHANNELS");
+  await checkBotInteractionPermission(
+    userId,
+    guildId,
+    "MANAGE_MODERATION_CHANNELS",
+  );
 
   const guildConfiguration = await getByGuildId(guildId);
   const guildIntegration = getGuildIntegration(
@@ -86,7 +90,11 @@ export async function setUfiqlHeghinekilrChannel(
   channelId: string,
   userId: string,
 ) {
-  checkBotInteractionPermission(userId, guildId, "MANAGE_HEGHINEKILR_CHANNEL");
+  await checkBotInteractionPermission(
+    userId,
+    guildId,
+    "MANAGE_HEGHINEKILR_CHANNEL",
+  );
 
   const guildConfiguration = await getByGuildId(guildId);
 
@@ -100,7 +108,7 @@ export async function addGuildIntegration(
   targetGuildId: string,
   userId: string,
 ) {
-  checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
+  await checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
 
   const guildConfiguration = await getByGuildId(guildId);
 
@@ -127,7 +135,7 @@ export async function removeGuildIntegration(
   targetGuildId: string,
   userId: string,
 ) {
-  checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
+  await checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
 
   const guildConfiguration = await getByGuildId(guildId);
 
