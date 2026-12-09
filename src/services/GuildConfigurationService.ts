@@ -3,7 +3,7 @@ import GuildConfiguration, {
   type GuildIntegration,
 } from "@/models/GuildConfiguration.js";
 
-export function doesGuildHaveId(guildId: string) {
+export function doesGuildHaveId(guildId: string): void {
   if (!guildId) throw new Error("Bleh... The guild should have an ID! :p");
 }
 
@@ -46,7 +46,7 @@ export async function getByGuildId(guildId: string) {
   return guildConfiguration;
 }
 
-export async function getByGuildIntegrationId(
+export function getByGuildIntegrationId(
   guildConfiguration: IGuildConfiguration,
   targetGuildId: string,
 ) {
@@ -65,12 +65,15 @@ export async function setModerationChannel(
   channelId: string,
 ) {
   const guildConfiguration = await getByGuildId(guildId);
-  const guildIntegration = await getByGuildIntegrationId(
+  const guildIntegration = getByGuildIntegrationId(
     guildConfiguration,
     targetGuildId,
   );
 
   guildIntegration.moderation_channel_id = channelId;
+
+  guildConfiguration.changed("guild_integrations", true);
+
   await guildConfiguration.save();
 }
 
@@ -82,11 +85,22 @@ export async function addGuildIntegration(
 
   const guildConfiguration = await getByGuildId(guildId);
 
+  const existingIntegration = guildConfiguration.guild_integrations.find(
+    (integration) => integration.target_guild_id === targetGuildId,
+  );
+
+  if (existingIntegration) {
+    throw new Error("This guild integration already exists!");
+  }
+
   guildConfiguration.guild_integrations.push({
     target_guild_id: targetGuildId,
+    moderation_channel_id: null,
   });
 
   await guildConfiguration.save();
+
+  return guildConfiguration;
 }
 
 export async function removeGuildIntegration(
