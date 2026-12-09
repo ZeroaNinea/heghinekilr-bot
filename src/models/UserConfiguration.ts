@@ -1,0 +1,46 @@
+import { DataTypes, Model } from "sequelize";
+import { sequelize } from "@/config/db.js";
+
+export type UserPermission =
+  | "MANAGE_BOT"
+  | "MANAGE_INTEGRATIONS"
+  | "MANAGE_MODERATION_CHANNEL"
+  | "VIEW_CONFIGURATION";
+
+export interface IUserConfiguration {
+  id: number;
+  user_id: string;
+  user_permissions: UserPermission[];
+}
+
+class UserConfiguration extends Model {
+  declare id: number;
+  declare user_id: string;
+  declare user_permissions: UserPermission[];
+}
+
+UserConfiguration.init(
+  {
+    id: {
+      type: DataTypes.INTEGER,
+      primaryKey: true,
+      autoIncrement: true,
+    },
+    user_id: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+    },
+    user_permissions: {
+      type: DataTypes.JSON,
+      allowNull: false,
+      defaultValue: [],
+    },
+  },
+  {
+    sequelize,
+    modelName: "UserConfiguration",
+  },
+);
+
+export default UserConfiguration;
