@@ -64,3 +64,38 @@ export async function createUserConfiguration(userId: string, guildId: string) {
     user_permissions: [],
   });
 }
+
+export async function grantPermission(
+  userId: string,
+  guildId: string,
+  permission: UserPermission,
+  actorId: string,
+  ownerId: string,
+): Promise<void> {
+  await checkBotInteractionPermission(actorId, guildId, ownerId, "MANAGE_BOT");
+
+  let userConfiguration = await UserConfiguration.findOne({
+    where: {
+      user_id: userId,
+      guild_id: guildId,
+    },
+  });
+
+  if (!userConfiguration) {
+    userConfiguration = await UserConfiguration.create({
+      user_id: userId,
+      guild_id: guildId,
+      user_permissions: [],
+    });
+  }
+
+  if (userConfiguration.user_permissions.includes(permission)) {
+    throw new Error("Bleh!\n:p\nThis user already has that permission!");
+  }
+
+  userConfiguration.user_permissions.push(permission);
+
+  userConfiguration.changed("user_permissions", true);
+
+  await userConfiguration.save();
+}
