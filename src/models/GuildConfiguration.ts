@@ -9,14 +9,14 @@ export type GuildIntegration = {
 export interface IGuildConfiguration {
   id: number;
   guild_id: string;
-  heghinekilr_channel_id: string;
+  heghinekilr_channel_id: string | null;
   guild_integrations: GuildIntegration[];
 }
 
 class GuildConfiguration extends Model {
   declare id: number;
   declare guild_id: string;
-  declare heghinekilr_channel_id: string;
+  declare heghinekilr_channel_id: string | null;
   declare guild_integrations: GuildIntegration[];
 }
 

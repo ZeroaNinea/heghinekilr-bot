@@ -65,10 +65,12 @@ export async function setModerationChannel(
   targetGuildId: string,
   channelId: string,
   userId: string,
+  ownerId: string,
 ) {
   await checkBotInteractionPermission(
     userId,
     guildId,
+    ownerId,
     "MANAGE_MODERATION_CHANNELS",
   );
 
@@ -89,10 +91,12 @@ export async function setUfiqlHeghinekilrChannel(
   guildId: string,
   channelId: string,
   userId: string,
+  ownerId: string,
 ) {
   await checkBotInteractionPermission(
     userId,
     guildId,
+    ownerId,
     "MANAGE_HEGHINEKILR_CHANNEL",
   );
 
@@ -107,8 +111,20 @@ export async function addGuildIntegration(
   guildId: string,
   targetGuildId: string,
   userId: string,
+  ownerId: string,
 ) {
-  await checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
+  await checkBotInteractionPermission(
+    userId,
+    guildId,
+    ownerId,
+    "MANAGE_INTEGRATIONS",
+  );
+
+  if (guildId === targetGuildId) {
+    throw new Error(
+      "Wut? Nah!\n\>:|\nA guild can't integrate with itself!\nBleh!\n:p",
+    );
+  }
 
   const guildConfiguration = await getByGuildId(guildId);
 
@@ -117,7 +133,7 @@ export async function addGuildIntegration(
   );
 
   if (existingIntegration) {
-    throw new Error("This guild integration already exists!");
+    throw new Error("Bleh... This guild integration already exists! :p");
   }
 
   guildConfiguration.guild_integrations.push({
@@ -134,8 +150,14 @@ export async function removeGuildIntegration(
   guildId: string,
   targetGuildId: string,
   userId: string,
+  ownerId: string,
 ) {
-  await checkBotInteractionPermission(userId, guildId, "MANAGE_INTEGRATIONS");
+  await checkBotInteractionPermission(
+    userId,
+    guildId,
+    ownerId,
+    "MANAGE_INTEGRATIONS",
+  );
 
   const guildConfiguration = await getByGuildId(guildId);
 

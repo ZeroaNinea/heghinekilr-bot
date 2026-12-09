@@ -35,12 +35,32 @@ export async function getUserConfiguration(userId: string, guildId: string) {
 export async function checkBotInteractionPermission(
   userId: string,
   guildId: string,
+  ownerId: string,
   permission: UserPermission,
 ): Promise<void> {
+  if (userId === ownerId) {
+    return;
+  }
+
   const userConfiguration = await getUserConfiguration(userId, guildId);
+
   if (!hasPermission(userConfiguration.user_permissions, permission)) {
     throw new Error(
-      `Wut? No, no, no! \>:(\nYou can't do that!\nYou need the ${permission} permission to do that, silly!\n:3`,
+      `Wut? No, no, no! >:(\nYou can't do that!\nYou need the ${permission} permission to do that, silly!\n:3`,
     );
   }
+}
+
+export async function createUserConfiguration(userId: string, guildId: string) {
+  const userConfiguration = await getUserConfiguration(userId, guildId);
+
+  if (userConfiguration) {
+    throw new Error("Bleh... This user configuration already exists! :p");
+  }
+
+  return await UserConfiguration.create({
+    user_id: userId,
+    guild_id: guildId,
+    user_permissions: [],
+  });
 }
