@@ -46,6 +46,12 @@ UserConfiguration.init(
   {
     sequelize,
     modelName: "UserConfiguration",
+    indexes: [
+      {
+        unique: true,
+        fields: ["guild_id", "user_id"],
+      },
+    ],
   },
 );
 
