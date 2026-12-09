@@ -46,7 +46,7 @@ export async function getByGuildId(guildId: string) {
   return guildConfiguration;
 }
 
-export function getByGuildIntegrationId(
+export function getGuildIntegration(
   guildConfiguration: IGuildConfiguration,
   targetGuildId: string,
 ) {
@@ -65,7 +65,7 @@ export async function setModerationChannel(
   channelId: string,
 ) {
   const guildConfiguration = await getByGuildId(guildId);
-  const guildIntegration = getByGuildIntegrationId(
+  const guildIntegration = getGuildIntegration(
     guildConfiguration,
     targetGuildId,
   );
