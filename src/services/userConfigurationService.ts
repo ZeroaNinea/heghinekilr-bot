@@ -105,12 +105,7 @@ export async function grantPermission(
     );
   }
 
-  let userConfiguration = await UserConfiguration.findOne({
-    where: {
-      user_id: userId,
-      guild_id: guildId,
-    },
-  });
+  let userConfiguration = await getUserConfiguration(userId, guildId);
 
   if (!userConfiguration) {
     userConfiguration = await UserConfiguration.create({
