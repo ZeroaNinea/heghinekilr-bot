@@ -105,7 +105,12 @@ export async function grantPermission(
     );
   }
 
-  let userConfiguration = await getUserConfiguration(userId, guildId);
+  let userConfiguration = await UserConfiguration.findOne({
+    where: {
+      user_id: userId,
+      guild_id: guildId,
+    },
+  });
 
   if (!userConfiguration) {
     userConfiguration = await UserConfiguration.create({
@@ -120,6 +125,41 @@ export async function grantPermission(
   }
 
   userConfiguration.user_permissions.push(permission);
+
+  userConfiguration.changed("user_permissions", true);
+
+  await userConfiguration.save();
+}
+
+export async function revokePermission(
+  userId: string,
+  guildId: string,
+  permission: UserPermission,
+  actorId: string,
+  ownerId: string,
+): Promise<void> {
+  const actorConfiguration = await getUserConfiguration(actorId, guildId);
+
+  const actorPermissions = actorConfiguration.user_permissions;
+
+  if (
+    actorId !== ownerId &&
+    !canAssignPermission(actorPermissions, permission)
+  ) {
+    throw new Error(
+      "Bleh! You don't have sufficient authority to revoke this permission! :p",
+    );
+  } else if (permission === "MANAGE_BOT" && userId === actorId) {
+    throw new Error(
+      "Bleh! You can't remove your own `MANAGE_BOT` permission. No one will be able to controll Heghinekilr then. :p",
+    );
+  }
+
+  let userConfiguration = await getUserConfiguration(userId, guildId);
+
+  userConfiguration.user_permissions.filter(
+    (p: UserPermission) => p !== permission,
+  );
 
   userConfiguration.changed("user_permissions", true);
 
