@@ -3,10 +3,20 @@ import { sequelize } from "@/config/db.js";
 
 export type UserPermission =
   | "MANAGE_BOT"
+  | "MANAGE_PERMISSIONS"
   | "MANAGE_INTEGRATIONS"
   | "MANAGE_HEGHINEKILR_CHANNEL"
   | "MANAGE_MODERATION_CHANNELS"
   | "VIEW_CONFIGURATION";
+
+export const permissionHierarchy: Record<UserPermission, number> = {
+  MANAGE_BOT: 100,
+  MANAGE_PERMISSIONS: 80,
+  MANAGE_INTEGRATIONS: 60,
+  MANAGE_HEGHINEKILR_CHANNEL: 50,
+  MANAGE_MODERATION_CHANNELS: 40,
+  VIEW_CONFIGURATION: 10,
+};
 
 export interface IUserConfiguration {
   id: number;

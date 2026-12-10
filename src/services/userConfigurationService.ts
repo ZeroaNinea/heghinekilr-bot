@@ -1,6 +1,7 @@
 import UserConfiguration, {
   type UserPermission,
   type IUserConfiguration,
+  permissionHierarchy,
 } from "@/models/UserConfiguration.js";
 
 export function canBrainFindUser(
@@ -20,6 +21,25 @@ export function hasPermission(
     userPermissions.includes("MANAGE_BOT") ||
     userPermissions.includes(requiredPermission)
   );
+}
+
+export function canAssignPermission(
+  actorPermissions: UserPermission[],
+  targetPermission: UserPermission,
+): boolean {
+  if (actorPermissions.includes("MANAGE_BOT")) {
+    return true;
+  }
+
+  if (!actorPermissions.includes("MANAGE_PERMISSIONS")) {
+    return false;
+  }
+
+  const actorAuthority = Math.max(
+    ...actorPermissions.map((permission) => permissionHierarchy[permission]),
+  );
+
+  return actorAuthority > permissionHierarchy[targetPermission];
 }
 
 export async function getUserConfiguration(userId: string, guildId: string) {
@@ -72,7 +92,18 @@ export async function grantPermission(
   actorId: string,
   ownerId: string,
 ): Promise<void> {
-  await checkBotInteractionPermission(actorId, guildId, ownerId, "MANAGE_BOT");
+  const actorConfiguration = await getUserConfiguration(actorId, guildId);
+
+  const actorPermissions = actorConfiguration.user_permissions;
+
+  if (
+    actorId !== ownerId &&
+    !canAssignPermission(actorPermissions, permission)
+  ) {
+    throw new Error(
+      "Bleh! You don't have sufficient authority to assign this permission! :p",
+    );
+  }
 
   let userConfiguration = await UserConfiguration.findOne({
     where: {
