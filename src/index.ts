@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { Client, Events, GatewayIntentBits } from "discord.js";
 
-import { commands } from "@/commands/index.js";
+import commands from "@/commands/index.js";
 import connection from "@/config/db.js";
 
 const token = process.env["DISCORD_TOKEN"];
