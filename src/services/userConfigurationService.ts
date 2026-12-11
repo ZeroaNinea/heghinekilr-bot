@@ -94,17 +94,14 @@ export async function grantPermission(
   actorId: string,
   ownerId: string,
 ): Promise<void> {
-  const actorConfiguration = await getUserConfiguration(actorId, guildId);
+  if (actorId !== ownerId) {
+    const actorConfiguration = await getUserConfiguration(actorId, guildId);
 
-  const actorPermissions = actorConfiguration.user_permissions;
-
-  if (
-    actorId !== ownerId &&
-    !canAssignPermission(actorPermissions, permission)
-  ) {
-    throw new Error(
-      "Bleh! You don't have sufficient authority to assign this permission! :p",
-    );
+    if (!canAssignPermission(actorConfiguration.user_permissions, permission)) {
+      throw new Error(
+        "Bleh! You don't have sufficient authority to assign this permission! :p",
+      );
+    }
   }
 
   let userConfiguration = await UserConfiguration.findOne({
@@ -140,16 +137,14 @@ export async function revokePermission(
   actorId: string,
   ownerId: string,
 ): Promise<void> {
-  const actorConfiguration = await getUserConfiguration(actorId, guildId);
-  const actorPermissions = actorConfiguration.user_permissions;
+  if (actorId !== ownerId) {
+    const actorConfiguration = await getUserConfiguration(actorId, guildId);
 
-  if (
-    actorId !== ownerId &&
-    !canAssignPermission(actorPermissions, permission)
-  ) {
-    throw new Error(
-      "Bleh! You don't have sufficient authority to revoke this permission! :p",
-    );
+    if (!canAssignPermission(actorConfiguration.user_permissions, permission)) {
+      throw new Error(
+        "Bleh! You don't have sufficient authority to revoke this permission! :p",
+      );
+    }
   }
 
   if (permission === "MANAGE_BOT" && userId === actorId) {

@@ -27,11 +27,47 @@ export function canBrainFindGuildIntegration(
   }
 }
 
-export async function create(guildId: string) {
+export async function createGuild(
+  guildId: string,
+  userId: string,
+  ownerId: string,
+) {
   doesGuildHaveId(guildId);
+
+  const guildConfiguration = await GuildConfiguration.findOne({
+    where: {
+      guild_id: guildId,
+    },
+  });
+
+  if (userId !== ownerId) {
+    throw new Error(
+      "Wut? Nah! Only the official owner can create a new guild configuration! \>:|",
+    );
+  } else if (guildConfiguration) {
+    throw new Error("Nope, that guild configuration already exists... :p--");
+  }
 
   return await GuildConfiguration.create({
     guild_id: guildId,
+  });
+}
+
+export async function removeGuildData(
+  guildId: string,
+  userId: string,
+  ownerId: string,
+) {
+  if (userId !== ownerId) {
+    throw new Error(
+      "Wut? Nah! Only the official owner can delete the guild configuration! \>:|",
+    );
+  }
+
+  return await GuildConfiguration.destroy({
+    where: {
+      guild_id: guildId,
+    },
   });
 }
 
