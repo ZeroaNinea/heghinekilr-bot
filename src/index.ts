@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { Client, Events, GatewayIntentBits } from "discord.js";
 
+import { commands } from "@/commands/index.js";
 import connection from "@/config/db.js";
 
 const token = process.env["DISCORD_TOKEN"];
@@ -29,12 +30,29 @@ client.on(Events.InteractionCreate, async (interaction) => {
     return;
   }
 
-  if (interaction.commandName === "ping") {
-    await interaction.reply("Pong! Heghinekilr Bot is alive!\n:3");
-  } else if (interaction.commandName === "silly") {
-    await interaction.reply(
-      "Ya, I'm exteremely silly...\n\\*drooling\\*\n:p--",
-    );
+  const command = commands.find(
+    (command) => command.data.name === interaction.commandName,
+  );
+
+  if (!command) {
+    return;
+  }
+
+  try {
+    await command.execute(interaction);
+  } catch (error) {
+    console.error(`Error executing /${interaction.commandName}:`, error);
+
+    const response = {
+      content: "Bleh! Something went wrong while executing that command. T-T",
+      ephemeral: true,
+    };
+
+    if (interaction.replied || interaction.deferred) {
+      await interaction.followUp(response);
+    } else {
+      await interaction.reply(response);
+    }
   }
 });
 

@@ -1,40 +1,25 @@
 import "dotenv/config";
-import { REST, Routes, SlashCommandBuilder } from "discord.js";
+import { REST, Routes } from "discord.js";
+
+import commands from "@/commands/index.js";
 
 const token = process.env["DISCORD_TOKEN"];
 const clientId = process.env["DISCORD_CLIENT_ID"];
-const guildId = process.env["DISCORD_GUILD_ID"];
 
-console.log("========================");
-console.log(clientId, guildId);
-
-if (!token || !clientId || !guildId) {
-  throw new Error(
-    "DISCORD_TOKEN, DISCORD_CLIENT_ID, and DISCORD_GUILD_ID must be set in .env",
-  );
+if (!token || !clientId) {
+  throw new Error("DISCORD_TOKEN and DISCORD_CLIENT_ID must be set in .env");
 }
-
-const commands = [
-  new SlashCommandBuilder()
-    .setName("ping")
-    .setDescription("Check whether Heghinekilr Bot is alive!")
-    .toJSON(),
-  new SlashCommandBuilder()
-    .setName("silly")
-    .setDescription("Check whether Heghinekilr Bot is silly!")
-    .toJSON(),
-];
 
 const rest = new REST({ version: "10" }).setToken(token);
 
 try {
-  console.log("Registering guild commands...");
+  console.log("Registering global commands...");
 
-  await rest.put(Routes.applicationGuildCommands(clientId, guildId), {
-    body: commands,
+  await rest.put(Routes.applicationCommands(clientId), {
+    body: commands.map((command) => command.data.toJSON()),
   });
 
-  console.log("Successfully registered /ping!");
+  console.log("Successfully registered global commands!");
 } catch (error) {
   console.error("Failed to register commands:", error);
   process.exitCode = 1;
