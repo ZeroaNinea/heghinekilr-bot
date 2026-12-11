@@ -72,9 +72,11 @@ export async function checkBotInteractionPermission(
 }
 
 export async function createUserConfiguration(userId: string, guildId: string) {
-  const userConfiguration = await getUserConfiguration(userId, guildId);
+  const existingConfiguration = await UserConfiguration.findOne({
+    where: { user_id: userId, guild_id: guildId },
+  });
 
-  if (userConfiguration) {
+  if (existingConfiguration) {
     throw new Error("Bleh... This user configuration already exists! :p");
   }
 
