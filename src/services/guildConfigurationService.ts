@@ -34,17 +34,17 @@ export async function createGuild(
 ) {
   doesGuildHaveId(guildId);
 
-  const guildConfiguration = await GuildConfiguration.findOne({
-    where: {
-      guild_id: guildId,
-    },
-  });
-
   if (userId !== ownerId) {
     throw new Error(
       "Wut? Nah! Only the official owner can create a new guild configuration! \>:|",
     );
-  } else if (guildConfiguration) {
+  }
+
+  const guildConfiguration = await GuildConfiguration.findOne({
+    where: { guild_id: guildId },
+  });
+
+  if (guildConfiguration) {
     throw new Error("Nope, that guild configuration already exists... :p--");
   }
 
@@ -58,6 +58,8 @@ export async function removeGuildData(
   userId: string,
   ownerId: string,
 ) {
+  doesGuildHaveId(guildId);
+
   if (userId !== ownerId) {
     throw new Error(
       "Wut? Nah! Only the official owner can delete the guild configuration! \>:|",
@@ -65,9 +67,7 @@ export async function removeGuildData(
   }
 
   return await GuildConfiguration.destroy({
-    where: {
-      guild_id: guildId,
-    },
+    where: { guild_id: guildId },
   });
 }
 
