@@ -139,7 +139,6 @@ export async function revokePermission(
   ownerId: string,
 ): Promise<void> {
   const actorConfiguration = await getUserConfiguration(actorId, guildId);
-
   const actorPermissions = actorConfiguration.user_permissions;
 
   if (
@@ -149,19 +148,19 @@ export async function revokePermission(
     throw new Error(
       "Bleh! You don't have sufficient authority to revoke this permission! :p",
     );
-  } else if (permission === "MANAGE_BOT" && userId === actorId) {
+  }
+
+  if (permission === "MANAGE_BOT" && userId === actorId) {
     throw new Error(
-      "Bleh! You can't remove your own `MANAGE_BOT` permission. No one will be able to controll Heghinekilr then. :p",
+      "Bleh! You can't remove your own `MANAGE_BOT` permission. No one will be able to control Heghinekilr then. :p",
     );
   }
 
-  let userConfiguration = await getUserConfiguration(userId, guildId);
+  const userConfiguration = await getUserConfiguration(userId, guildId);
 
-  userConfiguration.user_permissions.filter(
-    (p: UserPermission) => p !== permission,
-  );
+  userConfiguration.user_permissions =
+    userConfiguration.user_permissions.filter((p) => p !== permission);
 
   userConfiguration.changed("user_permissions", true);
-
   await userConfiguration.save();
 }
