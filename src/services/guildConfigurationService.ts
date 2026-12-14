@@ -156,6 +156,13 @@ export async function addGuildIntegration(
     "MANAGE_INTEGRATIONS",
   );
 
+  await checkBotInteractionPermission(
+    userId,
+    targetGuildId,
+    ownerId,
+    "MANAGE_INTEGRATIONS",
+  );
+
   if (guildId === targetGuildId) {
     throw new Error(
       "Wut? Nah!\n\>:|\nA guild can't integrate with itself!\nBleh!\n:p",
@@ -191,6 +198,13 @@ export async function removeGuildIntegration(
   await checkBotInteractionPermission(
     userId,
     guildId,
+    ownerId,
+    "MANAGE_INTEGRATIONS",
+  );
+
+  await checkBotInteractionPermission(
+    userId,
+    targetGuildId,
     ownerId,
     "MANAGE_INTEGRATIONS",
   );
