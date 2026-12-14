@@ -6,6 +6,7 @@ import grantPermissionCommand from "./grantPermission.js";
 import revokePermissionCommand from "./revokePermission.js";
 import setUfiqlHeghinekilrChannelCommand from "./setHeghinekilrChannel.js";
 import addGuildIntegrationCommand from "./addGuildIntegration.js";
+import removeGuildINtegrationCommand from "./removeGuildIntegration.js";
 
 export default [
   pingCommand,
@@ -16,4 +17,5 @@ export default [
   revokePermissionCommand,
   setUfiqlHeghinekilrChannelCommand,
   addGuildIntegrationCommand,
+  removeGuildINtegrationCommand,
 ];

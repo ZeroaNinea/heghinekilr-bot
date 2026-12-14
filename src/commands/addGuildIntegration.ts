@@ -38,7 +38,7 @@ export default {
       );
 
       await interaction.reply({
-        content: "The Heghinekilr channel has been removed! :p",
+        content: "Yay! A guild integration was successfully added! :3",
         ephemeral: true,
       });
     } catch (error) {
