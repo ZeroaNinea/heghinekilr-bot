@@ -204,6 +204,8 @@ export async function addGuildIntegration(
     moderation_channel_id: null,
   });
 
+  guildConfiguration.changed("guild_integrations", true);
+
   await guildConfiguration.save();
 
   return guildConfiguration;
@@ -223,6 +225,8 @@ export async function removeGuildIntegration(
     guildConfiguration.guild_integrations.filter(
       (integration) => integration.target_guild_id !== targetGuildId,
     );
+
+  guildConfiguration.changed("guild_integrations", true);
 
   await guildConfiguration.save();
   return guildConfiguration;
