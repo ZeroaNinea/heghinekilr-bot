@@ -87,20 +87,24 @@ export async function createUserConfiguration(userId: string, guildId: string) {
   });
 }
 
-export async function grantPermission(
+export async function grantPermissions(
   userId: string,
   guildId: string,
-  permission: UserPermission,
+  permissions: UserPermission[],
   actorId: string,
   ownerId: string,
 ): Promise<void> {
   if (actorId !== ownerId) {
     const actorConfiguration = await getUserConfiguration(actorId, guildId);
 
-    if (!canAssignPermission(actorConfiguration.user_permissions, permission)) {
-      throw new Error(
-        "Bleh! You don't have sufficient authority to assign this permission! :p",
-      );
+    for (const permission of permissions) {
+      if (
+        !canAssignPermission(actorConfiguration.user_permissions, permission)
+      ) {
+        throw new Error(
+          `Bleh! You don't have sufficient authority to assign ${permission}! :p`,
+        );
+      }
     }
   }
 
@@ -119,11 +123,17 @@ export async function grantPermission(
     });
   }
 
-  if (userConfiguration.user_permissions.includes(permission)) {
-    throw new Error("Bleh!\n:p\nThis user already has that permission!");
+  const duplicatePermissions = permissions.filter((permission) =>
+    userConfiguration.user_permissions.includes(permission),
+  );
+
+  if (duplicatePermissions.length > 0) {
+    throw new Error(
+      `Bleh! This user already has these permissions: ${duplicatePermissions.join(", ")}`,
+    );
   }
 
-  userConfiguration.user_permissions.push(permission);
+  userConfiguration.user_permissions.push(...permissions);
 
   userConfiguration.changed("user_permissions", true);
 

@@ -3,14 +3,40 @@ import {
   type ChatInputCommandInteraction,
 } from "discord.js";
 
-import { removeGuildData } from "@/services/guildConfigurationService.js";
+import { type UserPermission } from "@/models/UserConfiguration.js";
+
+import { grantPermissions } from "@/services/userConfigurationService.js";
 import handleCommandError from "@/helpers/handleCommandError.js";
 
 export default {
   data: new SlashCommandBuilder()
     .setName("grant-permission")
-    .setDescription(
-      "Heg... This commands gives a permission to users. Neow they have much more influence! Heghegheg... :3",
+    .setDescription("Grant a permission to a user.")
+    .addUserOption((option) =>
+      option
+        .setName("user")
+        .setDescription("The user receiving the permission.")
+        .setRequired(true),
+    )
+    .addStringOption((option) =>
+      option
+        .setName("permission")
+        .setDescription("The permission to grant.")
+        .setRequired(true)
+        .addChoices(
+          { name: "Manage bot", value: "MANAGE_BOT" },
+          { name: "Manage permissions", value: "MANAGE_PERMISSIONS" },
+          { name: "Manage integrations", value: "MANAGE_INTEGRATIONS" },
+          {
+            name: "Manage Heghinekilr channel",
+            value: "MANAGE_HEGHINEKILR_CHANNEL",
+          },
+          {
+            name: "Manage moderation channels",
+            value: "MANAGE_MODERATION_CHANNELS",
+          },
+          { name: "View configuration", value: "VIEW_CONFIGURATION" },
+        ),
     ),
 
   async execute(interaction: ChatInputCommandInteraction) {
@@ -23,14 +49,19 @@ export default {
     }
 
     try {
-      await removeGuildData(
+      const user = interaction.options.getUser("user", true);
+      const permission = interaction.options.getString("permission", true);
+
+      await grantPermissions(
+        user.id,
         interaction.guildId,
+        [permission as UserPermission],
         interaction.user.id,
         interaction.guild.ownerId,
       );
 
       await interaction.reply({
-        content: "Yay! The permission was successfully granted! :3",
+        content: `Yay! Successfully granted \`${permission}\` to ${user}! :3`,
         ephemeral: true,
       });
     } catch (error) {
