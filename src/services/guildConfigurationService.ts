@@ -1,3 +1,4 @@
+import type { Client } from "discord.js";
 import GuildConfiguration, {
   type IGuildConfiguration,
   type GuildIntegration,
@@ -25,6 +26,37 @@ export function canBrainFindGuildIntegration(
       "Bleh... The brain can't find that guild integration, but it tried so hard! T-T",
     );
   }
+}
+
+export async function checkBothOfGuildsPermissions(
+  client: Client,
+  guildId: string,
+  targetGuildId: string,
+  userId: string,
+) {
+  const [sourceGuild, targetGuild] = await Promise.all([
+    client.guilds.fetch(guildId),
+    client.guilds.fetch(targetGuildId),
+  ]);
+
+  const [sourceOwner, targetOwner] = await Promise.all([
+    sourceGuild.fetchOwner(),
+    targetGuild.fetchOwner(),
+  ]);
+
+  await checkBotInteractionPermission(
+    userId,
+    guildId,
+    sourceOwner.id,
+    "MANAGE_INTEGRATIONS",
+  );
+
+  await checkBotInteractionPermission(
+    userId,
+    targetGuildId,
+    targetOwner.id,
+    "MANAGE_INTEGRATIONS",
+  );
 }
 
 export async function createGuild(
@@ -144,30 +176,18 @@ export async function setUfiqlHeghinekilrChannel(
 }
 
 export async function addGuildIntegration(
+  client: Client,
   guildId: string,
   targetGuildId: string,
   userId: string,
-  ownerId: string,
 ) {
-  await checkBotInteractionPermission(
-    userId,
-    guildId,
-    ownerId,
-    "MANAGE_INTEGRATIONS",
-  );
-
-  await checkBotInteractionPermission(
-    userId,
-    targetGuildId,
-    ownerId,
-    "MANAGE_INTEGRATIONS",
-  );
-
   if (guildId === targetGuildId) {
     throw new Error(
       "Wut? Nah!\n\>:|\nA guild can't integrate with itself!\nBleh!\n:p",
     );
   }
+
+  await checkBothOfGuildsPermissions(client, guildId, targetGuildId, userId);
 
   const guildConfiguration = await getByGuildId(guildId);
 
@@ -190,24 +210,12 @@ export async function addGuildIntegration(
 }
 
 export async function removeGuildIntegration(
+  client: Client,
   guildId: string,
   targetGuildId: string,
   userId: string,
-  ownerId: string,
 ) {
-  await checkBotInteractionPermission(
-    userId,
-    guildId,
-    ownerId,
-    "MANAGE_INTEGRATIONS",
-  );
-
-  await checkBotInteractionPermission(
-    userId,
-    targetGuildId,
-    ownerId,
-    "MANAGE_INTEGRATIONS",
-  );
+  await checkBothOfGuildsPermissions(client, guildId, targetGuildId, userId);
 
   const guildConfiguration = await getByGuildId(guildId);
 

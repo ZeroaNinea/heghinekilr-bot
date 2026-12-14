@@ -31,10 +31,10 @@ export default {
       const targetGuildId = interaction.options.getString("guild", true);
 
       await addGuildIntegration(
+        interaction.client,
         interaction.guildId,
         targetGuildId,
         interaction.user.id,
-        interaction.guild.ownerId,
       );
 
       await interaction.reply({
