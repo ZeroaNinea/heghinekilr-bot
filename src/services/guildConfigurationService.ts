@@ -125,7 +125,7 @@ export async function setModerationChannel(
 
 export async function setUfiqlHeghinekilrChannel(
   guildId: string,
-  channelId: string,
+  channelId: string | null,
   userId: string,
   ownerId: string,
 ) {
