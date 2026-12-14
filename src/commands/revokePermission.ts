@@ -10,7 +10,7 @@ import handleCommandError from "@/helpers/handleCommandError.js";
 
 export default {
   data: new SlashCommandBuilder()
-    .setName("grant-permission")
+    .setName("revoke-permission")
     .setDescription("Revoke a permission from a user.")
     .addUserOption((option) =>
       option
