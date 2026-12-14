@@ -7,6 +7,7 @@ import revokePermissionCommand from "./revokePermission.js";
 import setUfiqlHeghinekilrChannelCommand from "./setHeghinekilrChannel.js";
 import addGuildIntegrationCommand from "./addGuildIntegration.js";
 import removeGuildINtegrationCommand from "./removeGuildIntegration.js";
+import setModerationChannelCommand from "./setModerationChannel.js";
 
 export default [
   pingCommand,
@@ -18,4 +19,5 @@ export default [
   setUfiqlHeghinekilrChannelCommand,
   addGuildIntegrationCommand,
   removeGuildINtegrationCommand,
+  setModerationChannelCommand,
 ];

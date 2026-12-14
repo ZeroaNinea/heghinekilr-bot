@@ -5,6 +5,8 @@ import GuildConfiguration, {
 } from "@/models/GuildConfiguration.js";
 import { checkBotInteractionPermission } from "@/services/userConfigurationService.js";
 
+import { type UserPermission } from "@/models/UserConfiguration.js";
+
 export function doesGuildHaveId(guildId: string): void {
   if (!guildId) throw new Error("Bleh... The guild should have an ID! :p");
 }
@@ -28,11 +30,43 @@ export function canBrainFindGuildIntegration(
   }
 }
 
+// export async function checkBothOfGuildsPermissions(
+//   client: Client,
+//   guildId: string,
+//   targetGuildId: string,
+//   userId: string,
+// ) {
+//   const [sourceGuild, targetGuild] = await Promise.all([
+//     client.guilds.fetch(guildId),
+//     client.guilds.fetch(targetGuildId),
+//   ]);
+
+//   const [sourceOwner, targetOwner] = await Promise.all([
+//     sourceGuild.fetchOwner(),
+//     targetGuild.fetchOwner(),
+//   ]);
+
+//   await checkBotInteractionPermission(
+//     userId,
+//     guildId,
+//     sourceOwner.id,
+//     "MANAGE_INTEGRATIONS",
+//   );
+
+//   await checkBotInteractionPermission(
+//     userId,
+//     targetGuildId,
+//     targetOwner.id,
+//     "MANAGE_INTEGRATIONS",
+//   );
+// }
+
 export async function checkBothOfGuildsPermissions(
   client: Client,
   guildId: string,
   targetGuildId: string,
   userId: string,
+  permission: UserPermission,
 ) {
   const [sourceGuild, targetGuild] = await Promise.all([
     client.guilds.fetch(guildId),
@@ -48,14 +82,14 @@ export async function checkBothOfGuildsPermissions(
     userId,
     guildId,
     sourceOwner.id,
-    "MANAGE_INTEGRATIONS",
+    permission,
   );
 
   await checkBotInteractionPermission(
     userId,
     targetGuildId,
     targetOwner.id,
-    "MANAGE_INTEGRATIONS",
+    permission,
   );
 }
 
@@ -128,21 +162,50 @@ export function getGuildIntegration(
   return guildIntegration;
 }
 
+// export async function setModerationChannel(
+//   guildId: string,
+//   targetGuildId: string,
+//   channelId: string,
+//   userId: string,
+//   ownerId: string,
+// ) {
+//   await checkBotInteractionPermission(
+//     userId,
+//     guildId,
+//     ownerId,
+//     "MANAGE_MODERATION_CHANNELS",
+//   );
+
+//   const guildConfiguration = await getByGuildId(guildId);
+//   const guildIntegration = getGuildIntegration(
+//     guildConfiguration,
+//     targetGuildId,
+//   );
+
+//   guildIntegration.moderation_channel_id = channelId;
+
+//   guildConfiguration.changed("guild_integrations", true);
+
+//   await guildConfiguration.save();
+// }
+
 export async function setModerationChannel(
+  client: Client,
   guildId: string,
   targetGuildId: string,
-  channelId: string,
+  channelId: string | null,
   userId: string,
-  ownerId: string,
 ) {
-  await checkBotInteractionPermission(
-    userId,
+  await checkBothOfGuildsPermissions(
+    client,
     guildId,
-    ownerId,
+    targetGuildId,
+    userId,
     "MANAGE_MODERATION_CHANNELS",
   );
 
   const guildConfiguration = await getByGuildId(guildId);
+
   const guildIntegration = getGuildIntegration(
     guildConfiguration,
     targetGuildId,
@@ -153,6 +216,8 @@ export async function setModerationChannel(
   guildConfiguration.changed("guild_integrations", true);
 
   await guildConfiguration.save();
+
+  return guildConfiguration;
 }
 
 export async function setUfiqlHeghinekilrChannel(
@@ -187,7 +252,13 @@ export async function addGuildIntegration(
     );
   }
 
-  await checkBothOfGuildsPermissions(client, guildId, targetGuildId, userId);
+  await checkBothOfGuildsPermissions(
+    client,
+    guildId,
+    targetGuildId,
+    userId,
+    "MANAGE_INTEGRATIONS",
+  );
 
   const guildConfiguration = await getByGuildId(guildId);
 
@@ -217,7 +288,13 @@ export async function removeGuildIntegration(
   targetGuildId: string,
   userId: string,
 ) {
-  await checkBothOfGuildsPermissions(client, guildId, targetGuildId, userId);
+  await checkBothOfGuildsPermissions(
+    client,
+    guildId,
+    targetGuildId,
+    userId,
+    "MANAGE_INTEGRATIONS",
+  );
 
   const guildConfiguration = await getByGuildId(guildId);
 
