@@ -34,7 +34,7 @@ export default {
         ephemeral: true,
       });
     } catch (error) {
-      handleCommandError(error, interaction);
+      await handleCommandError(error, interaction);
     }
   },
 };

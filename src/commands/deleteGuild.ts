@@ -10,7 +10,7 @@ export default {
   data: new SlashCommandBuilder()
     .setName("delete-guild")
     .setDescription(
-      "Create a new guild configuration to set up Heghinekilr on your Discord server.",
+      "Delete the guild configuration from Heghinekilr's database if you no longer need it. :p",
     ),
 
   async execute(interaction: ChatInputCommandInteraction) {
@@ -34,7 +34,7 @@ export default {
         ephemeral: true,
       });
     } catch (error) {
-      handleCommandError(error, interaction);
+      await handleCommandError(error, interaction);
     }
   },
 };
